@@ -202,15 +202,20 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="rounded-sm bg-meridian-sage px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-                  Powered by Volau Data Engine
-                </span>
+                <a
+                  href="https://volau-f479d.web.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-sm bg-meridian-sage px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-meridian-ocean"
+                >
+                  Powered by Volau Data Engine ↗
+                </a>
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-12 lg:items-center lg:p-8">
               {/* Real-Time Lunar Phase Readout */}
-              <div className="flex items-center gap-4 lg:col-span-4">
+              <div className="flex items-start gap-4 lg:col-span-4">
                 <MoonPhaseGraphic phaseIndex={telemetry.phaseIndex} />
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-meridian-sage-tint/80">
@@ -222,8 +227,11 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
                       · {telemetry.illuminationPercent}%
                     </span>
                   </p>
-                  <p className="text-xs text-white/75">
+                  <p className="text-xs text-white/80">
                     iTaukei: {telemetry.phaseNameFj} (Day {telemetry.lunarAgeDays} of 29.5)
+                  </p>
+                  <p className="mt-1 text-[11px] text-meridian-sage-tint/85">
+                    {telemetry.tidalState}
                   </p>
                 </div>
               </div>
@@ -232,7 +240,10 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
               <div className="border-t border-white/10 pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                 <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-meridian-sage-tint/80">
                   <Calendar className="h-3.5 w-3.5 text-meridian-sage" />
-                  <span>Traditional Fijian Seasonal Indicator</span>
+                  <span>
+                    Traditional Fijian Seasonal Indicator · Vula {telemetry.monthNumber}/12 (
+                    {telemetry.fijianCalendarMonth})
+                  </span>
                 </div>
                 <p className="mt-1 font-heading text-base font-bold text-white">
                   {telemetry.fijianMonthName}{' '}
@@ -241,7 +252,13 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
                   </span>
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-white/80">
-                  {telemetry.ecologicalIndicator}
+                  <strong className="font-semibold text-white">Land:</strong>{' '}
+                  {telemetry.cropIndicator}{' '}
+                  <strong className="font-semibold text-white">Marine:</strong>{' '}
+                  {telemetry.maritimeIndicator}
+                </p>
+                <p className="mt-1 text-[11px] text-meridian-sage-tint/85">
+                  Lunar Cue: {telemetry.lunarPlantingCue}
                 </p>
               </div>
 

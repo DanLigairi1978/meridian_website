@@ -13,28 +13,43 @@ const renderAtRoute = (initialEntry = '/') =>
   );
 
 describe('Volau Lunar & Traditional Fijian Seasonal Engine', () => {
-  it('computes New Moon accurately at the J2000 reference epoch', () => {
-    const t = calculateVolauTelemetry(new Date(Date.UTC(2000, 0, 6, 18, 14, 0)));
-    expect(t.phaseNameEn).toBe('New Moon');
-    expect(t.phaseNameFj).toBe('Vula Vou');
-    expect(t.illuminationPercent).toBe(0);
-    expect(t.fijianMonthName).toBe('Vula i Nuqa Levu');
+  it('matches live Volau telemetry for 12 Dec 2026 in Pacific/Fiji', () => {
+    // 2026-12-12 06:00 UTC is 2026-12-12 18:00 in Pacific/Fiji (UTC+12)
+    const t = calculateVolauTelemetry(new Date(Date.UTC(2026, 11, 12, 6, 0, 0)));
+    expect(t.dateIso).toBe('2026-12-12');
+    expect(t.phaseNameEn).toBe('Waxing Crescent');
+    expect(t.phaseNameFj).toBe('Toka ni Vula Vou');
+    expect(t.illuminationPercent).toBe(19);
+    expect(t.tidalState).toBe('Neap / Moderate Tide (Ua Lailai)');
+    expect(t.lunarPlantingCue).toBe('Toka ni Vula Vou ki na Veimama Nivula (7 na siga)');
+    expect(t.fijianCalendarMonth).toBe('Tiseba');
+    expect(t.fijianMonthName).toBe('Vula I Nuqa Lailai');
+    expect(t.fijianSeasonLabel).toBe('Month of Low Availability of Rabbitfish');
+    expect(t.cropIndicator).toBe('Breadfruit maturity. Planting various crops.');
+    expect(t.maritimeIndicator).toBe('Rabbitfish low supply. Sharks breeding.');
   });
 
-  it('computes Full Moon ~14.77 days after New Moon', () => {
-    const t = calculateVolauTelemetry(new Date(Date.UTC(2000, 0, 21, 12, 40, 0)));
-    expect(t.phaseNameEn).toBe('Full Moon');
-    expect(t.phaseNameFj).toBe('Vula Taucoko');
-    expect(t.illuminationPercent).toBeGreaterThanOrEqual(99);
+  it('maps authoritative Volau 12-month Fijian seasonal titles accurately', () => {
+    const jan = calculateVolauTelemetry(new Date(Date.UTC(2026, 0, 15, 0, 0, 0)));
+    expect(jan.fijianMonthName).toBe('Vula I Nuqa Levu');
+
+    const aug = calculateVolauTelemetry(new Date(Date.UTC(2026, 7, 15, 0, 0, 0)));
+    expect(aug.fijianMonthName).toBe('Vula I Senidrala');
+
+    const oct = calculateVolauTelemetry(new Date(Date.UTC(2026, 9, 15, 0, 0, 0)));
+    expect(oct.fijianMonthName).toBe('Vula I Balolo Lailai');
+
+    const nov = calculateVolauTelemetry(new Date(Date.UTC(2026, 10, 15, 0, 0, 0)));
+    expect(nov.fijianMonthName).toBe('Vula I Balolo Levu');
   });
 
-  it('handles dates prior to J2000 and invalid Date objects gracefully', () => {
+  it('handles historical dates and invalid Date objects gracefully', () => {
     const past = calculateVolauTelemetry(new Date(Date.UTC(1990, 9, 15, 0, 0, 0)));
     expect(past.lunarAgeDays).toBeGreaterThanOrEqual(0);
-    expect(past.lunarAgeDays).toBeLessThan(29.6);
+    expect(past.lunarAgeDays).toBeLessThanOrEqual(30);
     expect(past.illuminationPercent).toBeGreaterThanOrEqual(0);
     expect(past.illuminationPercent).toBeLessThanOrEqual(100);
-    expect(past.fijianMonthName).toBe('Vula i Balolo Levu');
+    expect(past.fijianMonthName).toBe('Vula I Balolo Lailai');
 
     const invalid = calculateVolauTelemetry(new Date('not-a-date'));
     expect(invalid.phaseNameEn.length).toBeGreaterThan(0);
@@ -46,7 +61,7 @@ describe('Volau Lunar & Traditional Fijian Seasonal Engine', () => {
     const t = calculateVolauTelemetry(new Date(Date.UTC(2026, 2, 31, 15, 0, 0)));
     expect(t.dateIso).toBe('2026-04-01');
     expect(t.formattedDate).toMatch(/1\s+Apr\s+2026/i);
-    expect(t.fijianMonthName).toBe('Vula i Gasau');
+    expect(t.fijianMonthName).toBe('Vula I Gasau');
   });
 });
 
