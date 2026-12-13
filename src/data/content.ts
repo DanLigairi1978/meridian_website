@@ -613,7 +613,7 @@ export const ADVISORY_CASES: TrackRecordCase[] = [
     tag: 'Transport Licensing',
     title: 'Rural Taxis & LTA Permits',
     summary:
-      'Sorted the licensing papers to win 4 Licensed Hire (LH) permits for Baleyaganikula Taxis & Transportation, plus registration and online marketing for Urabuta Taxis & Tours.',
+      'Sorted the licensing papers to win 4 Licensed Hire (LH) permits for Nabalebale Village, and prepared documentation and logistical support for Baleyaganikula Taxis & Transportation.',
     metric: '4 LH Permits Won',
   },
   {
