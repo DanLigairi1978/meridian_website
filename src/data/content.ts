@@ -96,6 +96,7 @@ export interface BilingualStrings {
     emailHeading: string;
     hqHeading: string;
     coverageHeading: string;
+    socialHeading: string;
     bilingualCardHeading: string;
     bilingualCardBody: string;
     mapTitle: string;
@@ -253,6 +254,7 @@ export const BILINGUAL_COPY: Record<Language, BilingualStrings> = {
       emailHeading: 'Drop Us an Email',
       hqHeading: 'Our Office',
       coverageHeading: 'Where We Work',
+      socialHeading: 'Follow Us',
       bilingualCardHeading: 'English & iTaukei',
       bilingualCardBody:
         'Every workshop, registration clinic, and workbook is run in both English and iTaukei across Vanua Levu.',
@@ -409,6 +411,7 @@ export const BILINGUAL_COPY: Record<Language, BilingualStrings> = {
       emailHeading: 'Vakauta Mai na iMeli',
       hqHeading: 'Noda Valenivolavola',
       coverageHeading: 'Vanua Eda Veiqaravi Kina',
+      socialHeading: 'Muria na Noda iTukutuku',
       bilingualCardHeading: 'Vaka-Viti kei na Vaka-Valagi',
       bilingualCardBody:
         'Na noda vuli kece, veivuke ni rejisita, kei na ivola ni vuli e vakayacori ena vosa vaka-Viti kei na vaka-Valagi e Vanua Levu.',
@@ -725,6 +728,7 @@ export const CONTACT_DETAILS = {
   phoneDisplay: '+679 7630785',
   phoneHref: 'tel:+6797630785',
   whatsappHref: 'https://wa.me/6797630785',
+  linkedinHref: 'https://www.linkedin.com/company/meridian-solutions-pte-ltd/',
   email: 'bula@meridiansolutionsfiji.com',
   projectsEmail: 'projects@meridiansolutionsfiji.com',
   dispatchEndpoint: 'https://formsubmit.co/ajax/projects@meridiansolutionsfiji.com',

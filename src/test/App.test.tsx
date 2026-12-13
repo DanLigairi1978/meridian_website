@@ -237,4 +237,24 @@ describe('Meridian Solutions Multipage Website Integration', () => {
     expect(macuataBtn).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText('Macuata Province')).toBeInTheDocument();
   });
+
+  it('renders accessible LinkedIn links in both the Footer and Contact section', () => {
+    renderAtRoute('/contact');
+
+    const linkedinLinks = screen.getAllByRole('link', {
+      name: 'Follow Meridian Solutions PTE Limited on LinkedIn',
+    });
+    expect(linkedinLinks).toHaveLength(2);
+
+    for (const link of linkedinLinks) {
+      expect(link).toHaveAttribute(
+        'href',
+        'https://www.linkedin.com/company/meridian-solutions-pte-ltd/'
+      );
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(link).toHaveTextContent('LinkedIn');
+      expect(link.querySelector('svg')).toBeInTheDocument();
+    }
+  });
 });
