@@ -13,7 +13,6 @@ interface TrackRecordProps {
 }
 
 const MoonPhaseGraphic: React.FC<{ phaseIndex: number }> = ({ phaseIndex }) => {
-  // Renders a crisp minimal geometric lunar phase disc for octants 0..7
   return (
     <svg
       aria-hidden="true"
@@ -53,32 +52,31 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
 
   return (
     <div className="w-full bg-white">
-      {/* PART A: ADVISORY & COMPLIANCE WINS */}
-      <section id="track-record" className="w-full scroll-mt-20 py-16 sm:py-20">
+      {/* PART A: PROVEN WINS */}
+      <section id="track-record" className="w-full scroll-mt-20 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          {language === 'fj' && (
+            <p className="mb-8 border-l-2 border-meridian-sage bg-meridian-surface px-4 py-3 text-xs leading-relaxed text-meridian-slate">
+              {copy.englishDetailsNote}
+            </p>
+          )}
+
           {/* 50/50 Editorial Lead Row with Eco-Tourism Photo */}
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="text-xs font-bold tracking-[0.16em] text-meridian-sage">
-                {copy.trackEyebrow}
-              </p>
-              <h2 className="mt-2 font-heading text-2xl font-bold text-meridian-navy sm:text-3xl lg:text-4xl">
-                {copy.trackHeading}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-meridian-slate">
-                Every engagement is measured by signed permits, certified grant applications,
-                functioning financial books, and community-owned platforms running without outside
-                retainers.
+              <p className="text-lg font-medium leading-relaxed text-meridian-navy sm:text-xl">
+                We measure our work by signed permits, approved grants, clean books, and local
+                websites that keep running without monthly agency fees.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <span className="rounded-sm bg-meridian-sage-tint px-3 py-1.5 text-xs font-semibold text-meridian-sage">
                   NaVualiku Certified Plans
                 </span>
                 <span className="rounded-sm bg-meridian-surface px-3 py-1.5 text-xs font-semibold text-meridian-navy">
-                  SVTC 139-Village Rollout
+                  SVTC 139-Village Network
                 </span>
                 <span className="rounded-sm bg-meridian-surface px-3 py-1.5 text-xs font-semibold text-meridian-ocean">
-                  LTA &amp; Statutory Compliance
+                  LTA &amp; Business Licensing
                 </span>
               </div>
             </div>
@@ -110,9 +108,9 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
                       {item.metric}
                     </span>
                   </div>
-                  <h3 className="mt-3 font-heading text-xl font-bold text-meridian-navy">
+                  <h2 className="mt-3 font-heading text-xl font-bold text-meridian-navy">
                     {item.title}
-                  </h3>
+                  </h2>
                   <p className="mt-3 text-sm leading-relaxed text-meridian-slate">
                     {item.summary}
                   </p>
@@ -123,7 +121,7 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
         </div>
       </section>
 
-      {/* PART B: PROPRIETARY DIGITAL INFRASTRUCTURE + LIVE VOLAU TELEMETRY BAR */}
+      {/* PART B: LOCAL TOOLS + VOLAU MOON & SEASON BAR */}
       <section
         id="platforms"
         className="w-full scroll-mt-20 border-t border-meridian-navy/10 bg-meridian-surface py-16 sm:py-20"
@@ -149,14 +147,12 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
                 {copy.platformsHeading}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-meridian-slate">
-                Instead of locking rural operators into expensive offshore SaaS tools, we engineer
-                lightweight, offline-resilient platforms rooted in Northern Fiji’s ecology and
-                community ownership.
+                {copy.platformsBody}
               </p>
             </div>
           </div>
 
-          {/* 3 Proprietary Platform Cards */}
+          {/* 3 Platform Cards */}
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {DIGITAL_PLATFORMS.map((platform, idx) => (
               <article
@@ -188,7 +184,7 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
             ))}
           </div>
 
-          {/* INNOVATIVE FEATURE: LIVE VOLAU SEASONAL & LUNAR TELEMETRY BAR */}
+          {/* LIVE VOLAU MOON & SEASON BAR */}
           <div
             data-testid="volau-telemetry-bar"
             className="mt-10 overflow-hidden border border-meridian-navy bg-meridian-navy text-white"
@@ -197,7 +193,7 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
               <div className="flex items-center gap-2.5">
                 <Sparkles className="h-4 w-4 text-meridian-sage" />
                 <span className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-meridian-sage-tint">
-                  Live Volau Seasonal &amp; Lunar Telemetry
+                  Today’s Moon &amp; Season · Volau
                 </span>
               </div>
 
@@ -208,18 +204,18 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
                   rel="noreferrer"
                   className="rounded-sm bg-meridian-sage px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-meridian-ocean"
                 >
-                  Powered by Volau Data Engine ↗
+                  Open Volau App ↗
                 </a>
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-12 lg:items-center lg:p-8">
-              {/* Real-Time Lunar Phase Readout */}
+              {/* Real-Time Moon Phase Readout */}
               <div className="flex items-start gap-4 lg:col-span-4">
                 <MoonPhaseGraphic phaseIndex={telemetry.phaseIndex} />
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-meridian-sage-tint/80">
-                    Lunar Phase ({telemetry.formattedDate})
+                    Moon Phase ({telemetry.formattedDate})
                   </p>
                   <p className="mt-0.5 font-heading text-lg font-bold text-white">
                     {telemetry.phaseNameEn}{' '}
@@ -236,13 +232,12 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
                 </div>
               </div>
 
-              {/* Traditional Fijian Seasonal Indicator */}
+              {/* Traditional Fijian Season */}
               <div className="border-t border-white/10 pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                 <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-meridian-sage-tint/80">
                   <Calendar className="h-3.5 w-3.5 text-meridian-sage" />
                   <span>
-                    Traditional Fijian Seasonal Indicator · Vula {telemetry.monthNumber}/12 (
-                    {telemetry.fijianCalendarMonth})
+                    Fijian Season · Month {telemetry.monthNumber}/12 ({telemetry.fijianCalendarMonth})
                   </span>
                 </div>
                 <p className="mt-1 font-heading text-base font-bold text-white">
@@ -252,13 +247,13 @@ export const TrackRecord: React.FC<TrackRecordProps> = ({ language }) => {
                   </span>
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-white/80">
-                  <strong className="font-semibold text-white">Land:</strong>{' '}
+                  <strong className="font-semibold text-white">On Land:</strong>{' '}
                   {telemetry.cropIndicator}{' '}
-                  <strong className="font-semibold text-white">Marine:</strong>{' '}
+                  <strong className="font-semibold text-white">At Sea:</strong>{' '}
                   {telemetry.maritimeIndicator}
                 </p>
                 <p className="mt-1 text-[11px] text-meridian-sage-tint/85">
-                  Lunar Cue: {telemetry.lunarPlantingCue}
+                  Planting Window: {telemetry.lunarPlantingCue}
                 </p>
               </div>
 

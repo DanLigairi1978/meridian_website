@@ -16,22 +16,14 @@ export const TeamContactPage: React.FC<TeamContactPageProps> = ({
   activeTab,
   onTabChange,
 }) => {
-  const copy = BILINGUAL_COPY[language].sections;
+  const banner = BILINGUAL_COPY[language].banners;
 
   return (
     <>
       <PageBanner
-        eyebrow={copy.teamEyebrow}
-        title={
-          language === 'fj'
-            ? 'Timi ni Cakacaka kei na Veitaratara Vakadodonu'
-            : 'Ground Team & Direct Dispatch'
-        }
-        subtitle={
-          language === 'fj'
-            ? 'O ira na iliuliu ni veiqaravi e Vanua Levu kei na nomuni sala ni veitaratara ki na Youth Dream Center, Nabalebale.'
-            : 'Meet our directors, senior ICT/AI consultant, and associate lead trainers, or dispatch an inquiry directly to our headquarters in Nabalebale Village, Wailevu East.'
-        }
+        eyebrow={banner.teamEyebrow}
+        title={banner.teamTitle}
+        subtitle={banner.teamSubtitle}
       />
 
       <GroundTeam language={language} />

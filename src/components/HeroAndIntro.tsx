@@ -13,6 +13,7 @@ export const HeroAndIntro: React.FC<HeroAndIntroProps> = ({ language, onSelectIn
   const navigate = useNavigate();
   const heroCopy = BILINGUAL_COPY[language].hero;
   const introCopy = BILINGUAL_COPY[language].intro;
+  const metrics = TELEMETRY_METRICS[language];
 
   const goToContact = (tab: InquiryTab) => {
     onSelectInquiry(tab);
@@ -118,7 +119,7 @@ export const HeroAndIntro: React.FC<HeroAndIntroProps> = ({ language, onSelectIn
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-6">
-            {TELEMETRY_METRICS.map((metric) => (
+            {metrics.map((metric) => (
               <div
                 key={metric.label}
                 className="flex flex-col items-start border-l-2 border-meridian-sage pl-4 sm:pl-5"

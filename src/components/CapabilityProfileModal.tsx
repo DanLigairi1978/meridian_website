@@ -28,11 +28,13 @@ export const CapabilityProfileModal: React.FC<CapabilityProfileModalProps> = ({
 
   if (!isOpen) return null;
 
+  const formalMetrics = TELEMETRY_METRICS.en;
+
   const handleDownloadBrief = () => {
     const lines = [
-      'MERIDIAN SOLUTIONS PTE LIMITED — CORPORATE CAPABILITY PROFILE',
-      'Connecting Technology to Tradition & Rural Communities',
-      '==============================================================',
+      'MERIDIAN SOLUTIONS PTE LIMITED — CAPABILITY PROFILE',
+      'Rural Business Advisory, Compliance & Digital Platforms — Vanua Levu, Fiji',
+      '=========================================================================',
       '',
       `Headquarters: ${CONTACT_DETAILS.headquarters}`,
       `Phone / WhatsApp: ${CONTACT_DETAILS.phoneDisplay}`,
@@ -40,15 +42,17 @@ export const CapabilityProfileModal: React.FC<CapabilityProfileModalProps> = ({
       `Coverage: ${CONTACT_DETAILS.coverage}`,
       '',
       'KEY METRICS:',
-      ...TELEMETRY_METRICS.map((m) => `- ${m.value} ${m.label}`),
+      ...formalMetrics.map((m) => `- ${m.value} ${m.formalLabel}`),
       '',
-      '6-PILLAR CAPABILITY MATRIX:',
-      ...CAPABILITY_PILLARS.map((p) => `${p.number}. ${p.title}\n   ${p.description}\n   ${p.deliverable}`),
+      'CORE SERVICE PILLARS:',
+      ...CAPABILITY_PILLARS.map(
+        (p) => `${p.number}. ${p.formalTitle}\n   ${p.formalSummary}\n   ${p.walkaway}`
+      ),
       '',
       'TRACK RECORD:',
       ...ADVISORY_CASES.map((c) => `- ${c.title} (${c.metric}): ${c.summary}`),
       '',
-      'LEADERSHIP & SENIOR CONSULTANTS:',
+      'LEADERSHIP & LEAD CONSULTANTS:',
       ...TEAM_MEMBERS.map((t) => `- ${t.name} — ${t.roleTitle} | ${t.specialty}`),
     ];
 
@@ -80,7 +84,7 @@ export const CapabilityProfileModal: React.FC<CapabilityProfileModalProps> = ({
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-meridian-navy/10 bg-meridian-surface px-6 py-4">
           <div className="flex items-center gap-3">
             <span className="rounded-sm bg-meridian-navy px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-              Executive Brief
+              Partner Brief
             </span>
             <h2
               id="capability-profile-title"
@@ -116,17 +120,17 @@ export const CapabilityProfileModal: React.FC<CapabilityProfileModalProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {TELEMETRY_METRICS.map((m) => (
-              <div key={m.label} className="bg-meridian-navy p-3.5 text-white">
+            {formalMetrics.map((m) => (
+              <div key={m.formalLabel} className="bg-meridian-navy p-3.5 text-white">
                 <p className="font-heading text-2xl font-extrabold">{m.value}</p>
-                <p className="mt-1 text-[11px] text-meridian-sage-tint">{m.label}</p>
+                <p className="mt-1 text-[11px] text-meridian-sage-tint">{m.formalLabel}</p>
               </div>
             ))}
           </div>
 
           <div>
             <h3 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-meridian-sage">
-              Core 6-Pillar Capability Matrix
+              Core Service Pillars (ROC · FRCS · LTA · BCP)
             </h3>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {CAPABILITY_PILLARS.map((p) => (
@@ -135,10 +139,10 @@ export const CapabilityProfileModal: React.FC<CapabilityProfileModalProps> = ({
                   className="border border-meridian-navy/10 bg-meridian-surface p-3.5"
                 >
                   <p className="font-heading text-xs font-bold text-meridian-navy">
-                    {p.number}. {p.title}
+                    {p.number}. {p.formalTitle}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-meridian-slate">
-                    {p.description}
+                    {p.formalSummary}
                   </p>
                 </div>
               ))}

@@ -238,8 +238,8 @@ export function calculateVolauTelemetry(inputDate: Date = new Date()): VolauTele
   const isSpringTide =
     phaseIndex === 0 || phaseIndex === 4 || illuminationPercent >= 85 || illuminationPercent <= 15;
   const tidalState = isSpringTide
-    ? 'Spring Tide Regime (Ua Levu)'
-    : 'Neap / Moderate Tide (Ua Lailai)';
+    ? 'Big Tide (Ua Levu)'
+    : 'Moderate Tide (Ua Lailai)';
 
   const cueIndex = Math.min(3, Math.floor((lunarAgeDays / 29.53) * 4));
   const lunarPlantingCue = VOLAU_LUNAR_PLANTING_CUES[cueIndex] ?? phase.fj;

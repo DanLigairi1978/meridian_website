@@ -9,13 +9,7 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import {
-  BILINGUAL_COPY,
-  CONTACT_DETAILS,
-  InquiryTab,
-  Language,
-  MSME_CHECKLIST_OPTIONS,
-} from '../data/content';
+import { BILINGUAL_COPY, CONTACT_DETAILS, InquiryTab, Language } from '../data/content';
 
 interface ContactDispatchProps {
   language: Language;
@@ -23,32 +17,25 @@ interface ContactDispatchProps {
   onTabChange: (tab: InquiryTab) => void;
 }
 
-const TAB_CONFIG: Array<{ id: InquiryTab; label: string }> = [
-  { id: 'donor', label: 'Donor / Ministry / NGO' },
-  { id: 'msme', label: 'MSME / Cooperative' },
-  { id: 'digital', label: 'Digital / Web Build' },
-];
+const TAB_ORDER: InquiryTab[] = ['donor', 'msme', 'digital'];
 
 type ProvinceKey = 'cakaudrove' | 'macuata' | 'bua';
 
-const PROVINCE_INFO: Record<
-  ProvinceKey,
-  { name: string; focus: string; hubs: string }
-> = {
+const PROVINCE_INFO: Record<ProvinceKey, { name: string; focus: string; hubs: string }> = {
   cakaudrove: {
-    name: 'Cakaudrove Province (HQ)',
-    focus: 'Headquarters at Youth Dream Center, Nabalebale Village, Wailevu East.',
+    name: 'Cakaudrove Province (Home Base)',
+    focus: 'Our home base at the Youth Dream Center in Nabalebale Village, Wailevu East.',
     hubs: 'Savusavu · Wailevu East · Natewa · Taveuni · 15 Districts / 139 SVTC Villages',
   },
   macuata: {
     name: 'Macuata Province',
-    focus: 'Commercial MSME readiness, transport compliance, and agricultural enterprise advisory.',
-    hubs: 'Labasa · Seaqaqa · Nadogo · Mali & Coastal Cooperatives',
+    focus: 'Helping small businesses, transport operators, and farm co-ops get registered and grant-ready.',
+    hubs: 'Labasa · Seaqaqa · Nadogo · Mali & Coastal Co-ops',
   },
   bua: {
     name: 'Bua Province',
-    focus: 'Community-based eco-tourism, governance workshops, and rural digital onboarding.',
-    hubs: 'Nabouwalu · Kubulau · Wainunu · Bua Rural Cooperatives',
+    focus: 'Community eco-tourism, co-op leadership workshops, and getting local hosts online.',
+    hubs: 'Nabouwalu · Kubulau · Wainunu · Bua Rural Co-ops',
   },
 };
 
@@ -57,16 +44,15 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
   activeTab,
   onTabChange,
 }) => {
-  const copy = BILINGUAL_COPY[language].sections;
+  const sectionCopy = BILINGUAL_COPY[language].sections;
+  const c = BILINGUAL_COPY[language].contact;
 
   const [fullName, setFullName] = useState('');
   const [contactInfo, setContactInfo] = useState('');
   const [organization, setOrganization] = useState('');
   const [programScope, setProgramScope] = useState('');
-  const [selectedChecklist, setSelectedChecklist] = useState<string[]>([
-    'Business Plan/Grant',
-  ]);
-  const [platformType, setPlatformType] = useState('Self-Managed CMS Website');
+  const [selectedChecklistIndices, setSelectedChecklistIndices] = useState<number[]>([1]);
+  const [platformType, setPlatformType] = useState('Self-Managed Website');
   const [notes, setNotes] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -84,9 +70,9 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
     setErrorMessage(null);
   }, [activeTab]);
 
-  const toggleChecklist = (item: string) => {
-    setSelectedChecklist((prev) =>
-      prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
+  const toggleChecklist = (idx: number) => {
+    setSelectedChecklistIndices((prev) =>
+      prev.includes(idx) ? prev.filter((x) => x !== idx) : [...prev, idx]
     );
   };
 
@@ -95,33 +81,29 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
     setErrorMessage(null);
 
     if (!fullName.trim() || !contactInfo.trim()) {
-      setErrorMessage('Please enter your name and phone/WhatsApp or email so we can respond.');
+      setErrorMessage(c.errorMissingName);
       return;
     }
 
     if (!organization.trim()) {
-      setErrorMessage(
-        activeTab === 'donor'
-          ? 'Please enter your organization, ministry, or NGO name.'
-          : 'Please enter your enterprise, cooperative, or community name.'
-      );
+      setErrorMessage(activeTab === 'donor' ? c.errorMissingOrgDonor : c.errorMissingOrgLocal);
       return;
     }
 
-    const tabLabel = TAB_CONFIG.find((t) => t.id === activeTab)?.label ?? 'Direct Dispatch';
+    const tabLabel = c.tabs[activeTab];
     const trimmedName = fullName.trim();
     const trimmedContact = contactInfo.trim();
     const trimmedOrg = organization.trim();
 
     const payload: Record<string, string> = {
-      _subject: `Meridian Dispatch (${tabLabel}) — ${trimmedOrg}`,
+      _subject: `Meridian Message (${tabLabel}) — ${trimmedOrg}`,
       _template: 'table',
       _captcha: 'false',
       _honey: honeypot,
       'Inquiry Pathway': tabLabel,
       Name: trimmedName,
       'Phone / WhatsApp or Email': trimmedContact,
-      'Organization / Enterprise': trimmedOrg,
+      'Organization / Business': trimmedOrg,
     };
 
     if (trimmedContact.includes('@')) {
@@ -131,13 +113,15 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
     if (activeTab === 'donor') {
       payload['Program Scope & Timeline'] = programScope.trim() || 'Not specified';
     } else if (activeTab === 'msme') {
-      payload['Support Needed'] =
-        selectedChecklist.length > 0 ? selectedChecklist.join(', ') : 'None selected';
+      const chosen = selectedChecklistIndices
+        .map((i) => c.msmeChecklistOptions[i])
+        .filter(Boolean);
+      payload['Support Needed'] = chosen.length > 0 ? chosen.join(', ') : 'None selected';
     } else if (activeTab === 'digital') {
       payload['Platform Requirement'] = platformType;
     }
 
-    payload['Location & Project Details'] = notes.trim() || 'Not provided';
+    payload['Location & Details'] = notes.trim() || 'Not provided';
 
     setIsSubmitting(true);
     try {
@@ -156,7 +140,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
       } | null;
 
       if (!response.ok || result?.success === false || result?.success === 'false') {
-        throw new Error(result?.message || 'Unable to deliver dispatch right now.');
+        throw new Error(result?.message || 'Unable to deliver message right now.');
       }
 
       setSubmittedSummary({
@@ -165,9 +149,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
         organization: trimmedOrg,
       });
     } catch {
-      setErrorMessage(
-        `We couldn't send your dispatch automatically right now. Please try again or email ${CONTACT_DETAILS.projectsEmail} directly.`
-      );
+      setErrorMessage(c.errorSendFailed);
     } finally {
       setIsSubmitting(false);
     }
@@ -189,43 +171,43 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
       className="w-full scroll-mt-20 border-t border-meridian-navy/10 bg-white pt-16 sm:pt-20"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Centered Header matching reference Contact & Support layout */}
+        {/* Centered Header */}
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold tracking-[0.16em] text-meridian-sage">
-            {copy.contactEyebrow}
+            {sectionCopy.contactEyebrow}
           </p>
           <h2 className="mt-2 font-heading text-2xl font-bold text-meridian-navy sm:text-3xl lg:text-4xl">
-            {copy.contactHeading}
+            {sectionCopy.contactHeading}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-meridian-slate sm:text-base">
-            {copy.contactSubhead}
+            {sectionCopy.contactSubhead}
           </p>
         </div>
 
-        {/* 2-Column Contact Layout matching left panel of meridian design.jpg */}
+        {/* 2-Column Contact Layout */}
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* LEFT COLUMN: Boxed Smart Triage Form */}
+          {/* LEFT COLUMN: Boxed Contact Form */}
           <div className="border border-meridian-navy/10 bg-meridian-surface p-6 sm:p-8 lg:col-span-7">
             {/* Step 1 Selector Tabs */}
             <div className="mb-6">
               <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.14em] text-meridian-navy">
-                Step 1 · Select Inquiry Pathway
+                {c.stepLabel}
               </p>
               <div
                 role="tablist"
                 aria-label="Inquiry pathway selector"
                 className="grid grid-cols-1 gap-2 sm:grid-cols-3"
               >
-                {TAB_CONFIG.map((tab) => {
-                  const selected = activeTab === tab.id;
+                {TAB_ORDER.map((tabId) => {
+                  const selected = activeTab === tabId;
                   return (
                     <button
-                      key={tab.id}
+                      key={tabId}
                       type="button"
                       role="tab"
                       aria-selected={selected}
                       onClick={() => {
-                        onTabChange(tab.id);
+                        onTabChange(tabId);
                         setSubmittedSummary(null);
                         setErrorMessage(null);
                       }}
@@ -235,7 +217,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                           : 'border-meridian-navy/15 bg-white text-meridian-navy hover:border-meridian-ocean hover:text-meridian-ocean'
                       }`}
                     >
-                      {tab.label}
+                      {c.tabs[tabId]}
                     </button>
                   );
                 })}
@@ -251,13 +233,11 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                   <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-meridian-sage" />
                   <div>
                     <h3 className="font-heading text-lg font-bold">
-                      Request Sent — {submittedSummary.tabLabel}
+                      {c.successTitlePrefix} — {submittedSummary.tabLabel}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-meridian-slate">
-                      Vinaka vakalevu, <strong>{submittedSummary.name}</strong> (
-                      {submittedSummary.organization}). Your request has been sent and a project
-                      lead will be in touch with you ASAP. For urgent field coordination, message us
-                      directly on WhatsApp at{' '}
+                      {c.successBodyLead} <strong>{submittedSummary.name}</strong> (
+                      {submittedSummary.organization}). {c.successBodyMid} {c.successBodyWhatsapp}{' '}
                       <a
                         href={CONTACT_DETAILS.whatsappHref}
                         target="_blank"
@@ -273,7 +253,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                       onClick={resetForm}
                       className="mt-5 border border-meridian-navy bg-white px-4 py-2 text-xs font-semibold text-meridian-navy transition-colors hover:bg-meridian-navy hover:text-white"
                     >
-                      Send Another Dispatch
+                      {c.sendAnotherLabel}
                     </button>
                   </div>
                 </div>
@@ -297,7 +277,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                       htmlFor="dispatch-name"
                       className="block text-xs font-semibold uppercase tracking-wider text-meridian-navy"
                     >
-                      Your Name *
+                      {c.nameLabel}
                     </label>
                     <input
                       id="dispatch-name"
@@ -305,7 +285,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="e.g. Mereoni Ratu"
+                      placeholder={c.namePlaceholder}
                       className="mt-1.5 w-full border border-meridian-navy/15 bg-white px-3.5 py-2.5 text-sm text-meridian-navy placeholder:text-meridian-slate/50 focus:border-meridian-ocean focus:outline-none"
                     />
                   </div>
@@ -315,7 +295,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                       htmlFor="dispatch-contact"
                       className="block text-xs font-semibold uppercase tracking-wider text-meridian-navy"
                     >
-                      Phone / WhatsApp or Email *
+                      {c.contactLabel}
                     </label>
                     <input
                       id="dispatch-contact"
@@ -323,7 +303,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                       required
                       value={contactInfo}
                       onChange={(e) => setContactInfo(e.target.value)}
-                      placeholder="+679 ... or name@org.fj"
+                      placeholder={c.contactPlaceholder}
                       className="mt-1.5 w-full border border-meridian-navy/15 bg-white px-3.5 py-2.5 text-sm text-meridian-navy placeholder:text-meridian-slate/50 focus:border-meridian-ocean focus:outline-none"
                     />
                   </div>
@@ -337,7 +317,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                         htmlFor="dispatch-org"
                         className="block text-xs font-semibold uppercase tracking-wider text-meridian-navy"
                       >
-                        Organization / Ministry / NGO *
+                        {c.orgLabels.donor}
                       </label>
                       <input
                         id="dispatch-org"
@@ -345,7 +325,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                         required
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
-                        placeholder="e.g. Ministry of Tourism / Development Partner"
+                        placeholder={c.orgPlaceholders.donor}
                         className="mt-1.5 w-full border border-meridian-navy/15 bg-white px-3.5 py-2.5 text-sm text-meridian-navy placeholder:text-meridian-slate/50 focus:border-meridian-ocean focus:outline-none"
                       />
                     </div>
@@ -354,14 +334,14 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                         htmlFor="dispatch-scope"
                         className="block text-xs font-semibold uppercase tracking-wider text-meridian-navy"
                       >
-                        Program Scope &amp; RFP / Delivery Timeline
+                        {c.donorScopeLabel}
                       </label>
                       <input
                         id="dispatch-scope"
                         type="text"
                         value={programScope}
                         onChange={(e) => setProgramScope(e.target.value)}
-                        placeholder="e.g. Q3 Cakaudrove MSME Grant Readiness Cohort (25 enterprises)"
+                        placeholder={c.donorScopePlaceholder}
                         className="mt-1.5 w-full border border-meridian-navy/15 bg-white px-3.5 py-2.5 text-sm text-meridian-navy placeholder:text-meridian-slate/50 focus:border-meridian-ocean focus:outline-none"
                       />
                     </div>
@@ -375,7 +355,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                         htmlFor="dispatch-org"
                         className="block text-xs font-semibold uppercase tracking-wider text-meridian-navy"
                       >
-                        Enterprise / Cooperative Name *
+                        {c.orgLabels.msme}
                       </label>
                       <input
                         id="dispatch-org"
@@ -383,21 +363,21 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                         required
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
-                        placeholder="e.g. Wailevu Eco-Tours Cooperative"
+                        placeholder={c.orgPlaceholders.msme}
                         className="mt-1.5 w-full border border-meridian-navy/15 bg-white px-3.5 py-2.5 text-sm text-meridian-navy placeholder:text-meridian-slate/50 focus:border-meridian-ocean focus:outline-none"
                       />
                     </div>
 
                     <fieldset>
                       <legend className="block text-xs font-semibold uppercase tracking-wider text-meridian-navy">
-                        Support Needed (Select all that apply)
+                        {c.msmeChecklistLegend}
                       </legend>
                       <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        {MSME_CHECKLIST_OPTIONS.map((option) => {
-                          const checked = selectedChecklist.includes(option);
+                        {c.msmeChecklistOptions.map((option, idx) => {
+                          const checked = selectedChecklistIndices.includes(idx);
                           return (
                             <label
-                              key={option}
+                              key={idx}
                               className={`flex cursor-pointer items-center gap-2.5 border px-3 py-2 text-xs font-medium transition-colors ${
                                 checked
                                   ? 'border-meridian-ocean bg-meridian-sage-tint text-meridian-navy'
@@ -407,7 +387,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                               <input
                                 type="checkbox"
                                 checked={checked}
-                                onChange={() => toggleChecklist(option)}
+                                onChange={() => toggleChecklist(idx)}
                                 className="h-3.5 w-3.5 accent-meridian-ocean"
                               />
                               <span>{option}</span>
@@ -426,7 +406,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                         htmlFor="dispatch-org"
                         className="block text-xs font-semibold uppercase tracking-wider text-meridian-navy"
                       >
-                        Organization / Operator Name *
+                        {c.orgLabels.digital}
                       </label>
                       <input
                         id="dispatch-org"
@@ -434,7 +414,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                         required
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
-                        placeholder="e.g. Savusavu Community Lodge / NGO"
+                        placeholder={c.orgPlaceholders.digital}
                         className="mt-1.5 w-full border border-meridian-navy/15 bg-white px-3.5 py-2.5 text-sm text-meridian-navy placeholder:text-meridian-slate/50 focus:border-meridian-ocean focus:outline-none"
                       />
                     </div>
@@ -443,7 +423,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                         htmlFor="dispatch-platform"
                         className="block text-xs font-semibold uppercase tracking-wider text-meridian-navy"
                       >
-                        Platform Requirement
+                        {c.digitalPlatformLabel}
                       </label>
                       <select
                         id="dispatch-platform"
@@ -451,15 +431,11 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                         onChange={(e) => setPlatformType(e.target.value)}
                         className="mt-1.5 w-full border border-meridian-navy/15 bg-white px-3.5 py-2.5 text-sm text-meridian-navy focus:border-meridian-ocean focus:outline-none"
                       >
-                        <option value="Self-Managed CMS Website">
-                          Self-Managed CMS Website (Zero Ongoing Dev Fees)
-                        </option>
-                        <option value="Vualiku XP Operator Onboarding">
-                          Vualiku XP Eco-Tourism Directory &amp; Booking Onboarding
-                        </option>
-                        <option value="Volau Integration / Custom App">
-                          Volau Seasonal Data Integration / Custom Web App
-                        </option>
+                        {c.digitalPlatformOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </>
@@ -470,14 +446,14 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                     htmlFor="dispatch-notes"
                     className="block text-xs font-semibold uppercase tracking-wider text-meridian-navy"
                   >
-                    Location &amp; Project Details
+                    {c.notesLabel}
                   </label>
                   <textarea
                     id="dispatch-notes"
                     rows={3}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Share your village/province, target grant window, or questions..."
+                    placeholder={c.notesPlaceholder}
                     className="mt-1.5 w-full border border-meridian-navy/15 bg-white px-3.5 py-2.5 text-sm text-meridian-navy placeholder:text-meridian-slate/50 focus:border-meridian-ocean focus:outline-none"
                   />
                 </div>
@@ -498,7 +474,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                   className="inline-flex w-full items-center justify-center gap-2 bg-meridian-ocean px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-meridian-ocean-hover disabled:cursor-not-allowed disabled:opacity-65"
                 >
                   <Send className="h-4 w-4" />
-                  <span>{isSubmitting ? 'Sending Dispatch...' : copy.dispatchCta}</span>
+                  <span>{isSubmitting ? c.submittingLabel : c.submitLabel}</span>
                 </button>
               </form>
             )}
@@ -509,7 +485,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
             <div className="space-y-6 border-l-2 border-meridian-sage pl-6">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-meridian-sage">
-                  Phone &amp; WhatsApp Dispatch
+                  {c.phoneHeading}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <a
@@ -533,7 +509,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
 
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-meridian-sage">
-                  Direct Email
+                  {c.emailHeading}
                 </p>
                 <a
                   href={`mailto:${CONTACT_DETAILS.email}`}
@@ -546,7 +522,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
 
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-meridian-sage">
-                  Headquarters
+                  {c.hqHeading}
                 </p>
                 <p className="mt-2 flex items-start gap-2 text-sm leading-relaxed text-meridian-slate">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-meridian-ocean" />
@@ -556,7 +532,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
 
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-meridian-sage">
-                  Service Coverage
+                  {c.coverageHeading}
                 </p>
                 <p className="mt-2 flex items-start gap-2 text-sm leading-relaxed text-meridian-slate">
                   <Compass className="mt-0.5 h-4 w-4 shrink-0 text-meridian-ocean" />
@@ -567,13 +543,9 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
 
             <div className="border border-meridian-navy/10 bg-meridian-navy p-6 text-white">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-meridian-sage-tint">
-                Bilingual Field Advisory
+                {c.bilingualCardHeading}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-white/85">
-                All workshops, statutory registration clinics, and workbooks are delivered in both{' '}
-                <strong className="text-white">English and iTaukei</strong> for rural villages,
-                women’s cooperatives, and transport associations across Vanua Levu.
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-white/85">{c.bilingualCardBody}</p>
             </div>
           </div>
         </div>
@@ -587,7 +559,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
             <div className="relative overflow-hidden border border-meridian-navy/15 bg-[#EAF2F5] p-4 sm:p-6 lg:col-span-8">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-meridian-navy">
-                  Vanua Levu Regional Operations Map · Northern Division, Fiji
+                  {c.mapTitle}
                 </span>
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=Nabalebale+Village+Wailevu+East+Cakaudrove+Vanua+Levu+Fiji"
@@ -595,7 +567,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-meridian-ocean hover:underline"
                 >
-                  <span>Open in Google Maps</span>
+                  <span>{c.openMapsLabel}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -698,19 +670,20 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
                   Taveuni
                 </text>
 
-                {/* HQ Pin: Nabalebale Village, Wailevu East (positioned cleanly with leader line so CAKAUDROVE label is unobstructed) */}
+                {/* HQ Pin: Nabalebale Village, Wailevu East */}
                 <g transform="translate(362, 182)">
-                  <line x1="0" y1="0" x2="18" y2="56" stroke="#0B3954" strokeWidth="1.5" strokeDasharray="3 2" />
+                  <line
+                    x1="0"
+                    y1="0"
+                    x2="18"
+                    y2="56"
+                    stroke="#0B3954"
+                    strokeWidth="1.5"
+                    strokeDasharray="3 2"
+                  />
                   <circle cx="0" cy="0" r="14" fill="#0B3954" fillOpacity="0.18" />
                   <circle cx="0" cy="0" r="6.5" fill="#0B3954" stroke="#FFFFFF" strokeWidth="2" />
-                  <rect
-                    x="18"
-                    y="44"
-                    width="225"
-                    height="38"
-                    rx="2"
-                    fill="#0B3954"
-                  />
+                  <rect x="18" y="44" width="225" height="38" rx="2" fill="#0B3954" />
                   <text x="27" y="60" fill="#FFFFFF" fontSize="10.5" fontWeight="700">
                     HQ: Nabalebale Village, Wailevu East
                   </text>
@@ -724,7 +697,7 @@ export const ContactDispatch: React.FC<ContactDispatchProps> = ({
             {/* Interactive Province Details Panel */}
             <div className="space-y-3 lg:col-span-4">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-meridian-sage">
-                Select Province Coverage
+                {c.selectProvinceLabel}
               </p>
               <div className="flex flex-wrap gap-2">
                 {(['cakaudrove', 'macuata', 'bua'] as ProvinceKey[]).map((key) => (

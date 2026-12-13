@@ -14,7 +14,7 @@ interface CapabilityMatrixProps {
 
 export const CapabilityMatrix: React.FC<CapabilityMatrixProps> = ({ language }) => {
   const [activeId, setActiveId] = useState<string>(CAPABILITY_PILLARS[0].id);
-  const copy = BILINGUAL_COPY[language].sections;
+  const sectionCopy = BILINGUAL_COPY[language].sections;
 
   const getCardClasses = (pillar: CapabilityPillar, isActive: boolean) => {
     const base =
@@ -38,26 +38,16 @@ export const CapabilityMatrix: React.FC<CapabilityMatrixProps> = ({ language }) 
   };
 
   return (
-    <section id="capabilities" className="w-full scroll-mt-20 bg-meridian-surface pt-16 sm:pt-20">
-      {/* Section Header */}
-      <div className="mx-auto max-w-7xl px-6 pb-10 sm:pb-12 lg:px-10">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="text-xs font-bold tracking-[0.16em] text-meridian-sage">
-              {copy.capabilitiesEyebrow}
-            </p>
-            <h2 className="mt-2 font-heading text-2xl font-bold text-meridian-navy sm:text-3xl lg:text-4xl">
-              {copy.capabilitiesHeading}
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-meridian-slate">
-            Hover or select any pillar to inspect the concrete commercial deliverable handed over
-            to each enterprise or cooperative.
+    <section id="capabilities" className="w-full scroll-mt-20 bg-meridian-surface pt-10 sm:pt-12">
+      {language === 'fj' && (
+        <div className="mx-auto max-w-7xl px-6 pb-6 lg:px-10">
+          <p className="border-l-2 border-meridian-sage bg-white px-4 py-3 text-xs leading-relaxed text-meridian-slate">
+            {sectionCopy.englishDetailsNote}
           </p>
         </div>
-      </div>
+      )}
 
-      {/* 3x2 Alternating Checkerboard Grid matching meridian design.jpg */}
+      {/* 3x2 Alternating Checkerboard Grid */}
       <div className="mx-auto max-w-[1440px]">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {CAPABILITY_PILLARS.map((pillar) => {
@@ -74,47 +64,42 @@ export const CapabilityMatrix: React.FC<CapabilityMatrixProps> = ({ language }) 
                 className={getCardClasses(pillar, isActive)}
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`font-heading text-xs font-bold tracking-[0.16em] ${
-                        isDark ? 'text-white/75' : 'text-meridian-sage'
-                      }`}
-                    >
-                      PILLAR {pillar.number}
-                    </span>
-                    <span
-                      className={`text-[11px] font-semibold uppercase tracking-wider ${
-                        isActive
-                          ? isDark
-                            ? 'text-white'
-                            : 'text-meridian-ocean'
-                          : isDark
-                          ? 'text-white/50'
-                          : 'text-meridian-slate/60'
-                      }`}
-                    >
-                      {isActive ? 'Deliverable Active' : 'Inspect Deliverable'}
-                    </span>
-                  </div>
+                  <span
+                    className={`font-heading text-xs font-bold tracking-[0.16em] ${
+                      isDark ? 'text-white/75' : 'text-meridian-sage'
+                    }`}
+                  >
+                    {pillar.number}
+                  </span>
 
-                  <h3
-                    className={`mt-4 font-heading text-xl font-bold leading-snug sm:text-2xl ${
+                  <h2
+                    className={`mt-3 font-heading text-xl font-bold leading-snug sm:text-2xl ${
                       isDark ? 'text-white' : 'text-meridian-navy'
                     }`}
                   >
                     {pillar.title}
-                  </h3>
+                  </h2>
 
-                  <p
-                    className={`mt-4 text-sm leading-relaxed sm:text-[15px] ${
+                  <ul
+                    className={`mt-4 space-y-2 text-sm leading-snug sm:text-[15px] ${
                       isDark ? 'text-white/90' : 'text-meridian-slate'
                     }`}
                   >
-                    {pillar.description}
-                  </p>
+                    {pillar.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className={`mt-2 h-1.5 w-1.5 shrink-0 ${
+                            isDark ? 'bg-meridian-sage-tint' : 'bg-meridian-sage'
+                          }`}
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* Highlighted Tangible Deliverable Drawer */}
+                {/* Highlighted Walkaway Box */}
                 <div
                   className={`mt-6 rounded-sm border p-4 transition-all duration-200 ${
                     isActive
@@ -122,7 +107,7 @@ export const CapabilityMatrix: React.FC<CapabilityMatrixProps> = ({ language }) 
                         ? 'border-white/30 bg-black/20 text-white'
                         : 'border-meridian-ocean/30 bg-meridian-sage-tint text-meridian-navy'
                       : isDark
-                      ? 'border-white/15 bg-black/10 text-white/80'
+                      ? 'border-white/15 bg-black/10 text-white/85'
                       : 'border-meridian-navy/10 bg-meridian-surface text-meridian-slate'
                   }`}
                 >
@@ -133,7 +118,7 @@ export const CapabilityMatrix: React.FC<CapabilityMatrixProps> = ({ language }) 
                       }`}
                     />
                     <p className="text-xs font-medium leading-relaxed sm:text-[13px]">
-                      {pillar.deliverable}
+                      {pillar.walkaway}
                     </p>
                   </div>
                 </div>

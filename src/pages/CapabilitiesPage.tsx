@@ -25,13 +25,9 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({
   return (
     <>
       <PageBanner
-        eyebrow={copy.sections.capabilitiesEyebrow}
-        title={copy.sections.capabilitiesHeading}
-        subtitle={
-          language === 'fj'
-            ? 'Vuli vaka-Viti kei na vaka-Valagi, rejisita vakalawa, kei na veiqaravi vakabisinisi e Vanua Levu.'
-            : 'Six practical commercial capability pillars backed by bilingual workbooks, on-site audits, and live compliance delivery across Northern Fiji.'
-        }
+        eyebrow={copy.banners.capabilitiesEyebrow}
+        title={copy.banners.capabilitiesTitle}
+        subtitle={copy.banners.capabilitiesSubtitle}
       />
 
       <CapabilityMatrix language={language} />
@@ -41,12 +37,10 @@ export const CapabilitiesPage: React.FC<CapabilitiesPageProps> = ({
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 border border-meridian-navy/10 bg-meridian-surface px-6 py-8 sm:px-10 lg:flex-row lg:items-center">
           <div>
             <p className="text-xs font-bold tracking-[0.16em] text-meridian-sage">
-              {language === 'fj' ? 'TEKIVU NIKUA' : 'START A READINESS ENGAGEMENT'}
+              {copy.capabilitiesCta.eyebrow}
             </p>
             <h2 className="mt-1.5 font-heading text-xl font-bold text-meridian-navy sm:text-2xl">
-              {language === 'fj'
-                ? 'Vakarautaka na nomuni bisinisi se porokaramu e Vanua Levu'
-                : 'Need grant readiness, compliance, or a commissioned training rollout?'}
+              {copy.capabilitiesCta.heading}
             </h2>
           </div>
           <div className="flex flex-wrap gap-3">

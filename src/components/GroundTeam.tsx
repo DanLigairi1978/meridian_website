@@ -6,22 +6,22 @@ interface GroundTeamProps {
 }
 
 export const GroundTeam: React.FC<GroundTeamProps> = ({ language }) => {
-  const copy = BILINGUAL_COPY[language].sections;
+  const sectionCopy = BILINGUAL_COPY[language].sections;
 
   return (
-    <section id="team" className="w-full scroll-mt-20 border-t border-meridian-navy/10 bg-white py-16 sm:py-20">
+    <section
+      id="team"
+      className="w-full scroll-mt-20 border-t border-meridian-navy/10 bg-white py-14 sm:py-16"
+    >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="max-w-3xl">
-          <p className="text-xs font-bold tracking-[0.16em] text-meridian-sage">
-            {copy.teamEyebrow}
+        {language === 'fj' && (
+          <p className="mb-8 border-l-2 border-meridian-sage bg-meridian-surface px-4 py-3 text-xs leading-relaxed text-meridian-slate">
+            {sectionCopy.englishDetailsNote}
           </p>
-          <h2 className="mt-2 font-heading text-2xl font-bold text-meridian-navy sm:text-3xl lg:text-4xl">
-            {copy.teamHeading}
-          </h2>
-        </div>
+        )}
 
         {/* Balanced 3x2 Responsive Grid (3 cols desktop, 2 cols tablet, 1 col mobile) */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {TEAM_MEMBERS.map((member) => {
             const isSage = member.accent === 'sage';
             return (
@@ -42,9 +42,9 @@ export const GroundTeam: React.FC<GroundTeamProps> = ({ language }) => {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-heading text-xl font-bold text-meridian-navy">
+                  <h2 className="mt-4 font-heading text-xl font-bold text-meridian-navy">
                     {member.name}
-                  </h3>
+                  </h2>
 
                   <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-meridian-ocean">
                     {member.specialty}

@@ -20,7 +20,7 @@ describe('Volau Lunar & Traditional Fijian Seasonal Engine', () => {
     expect(t.phaseNameEn).toBe('Waxing Crescent');
     expect(t.phaseNameFj).toBe('Toka ni Vula Vou');
     expect(t.illuminationPercent).toBe(19);
-    expect(t.tidalState).toBe('Neap / Moderate Tide (Ua Lailai)');
+    expect(t.tidalState).toBe('Moderate Tide (Ua Lailai)');
     expect(t.lunarPlantingCue).toBe('Toka ni Vula Vou ki na Veimama Nivula (7 na siga)');
     expect(t.fijianCalendarMonth).toBe('Tiseba');
     expect(t.fijianMonthName).toBe('Vula I Nuqa Lailai');
@@ -66,12 +66,12 @@ describe('Volau Lunar & Traditional Fijian Seasonal Engine', () => {
 });
 
 describe('Meridian Solutions Multipage Website Integration', () => {
-  it('renders the Home page with logo blend, hero, intro, telemetry, and 4-page navigation', () => {
+  it('renders the Home page with logo blend, hero, intro, stats, and 4-page navigation', () => {
     renderAtRoute('/');
 
     expect(
       screen.getByRole('heading', {
-        name: /Grassroots to Commercial Readiness\. Built in Vanua Levu\./i,
+        name: /Good local businesses, built to last\./i,
       })
     ).toBeInTheDocument();
 
@@ -82,9 +82,9 @@ describe('Meridian Solutions Multipage Website Integration', () => {
 
     const primaryNav = screen.getByRole('navigation', { name: /Primary Navigation/i });
     expect(within(primaryNav).getByRole('link', { name: 'Home' })).toBeInTheDocument();
-    expect(within(primaryNav).getByRole('link', { name: 'Capabilities' })).toBeInTheDocument();
-    expect(within(primaryNav).getByRole('link', { name: 'Track Record' })).toBeInTheDocument();
-    expect(within(primaryNav).getByRole('link', { name: 'Team & Contact' })).toBeInTheDocument();
+    expect(within(primaryNav).getByRole('link', { name: 'What We Do' })).toBeInTheDocument();
+    expect(within(primaryNav).getByRole('link', { name: 'Our Work' })).toBeInTheDocument();
+    expect(within(primaryNav).getByRole('link', { name: 'Team & Talk' })).toBeInTheDocument();
   });
 
   it('navigates across all 4 pages via top navigation links', async () => {
@@ -93,21 +93,24 @@ describe('Meridian Solutions Multipage Website Integration', () => {
 
     const primaryNav = screen.getByRole('navigation', { name: /Primary Navigation/i });
 
-    // Navigate to Capabilities
-    await user.click(within(primaryNav).getByRole('link', { name: 'Capabilities' }));
+    // Navigate to What We Do
+    await user.click(within(primaryNav).getByRole('link', { name: 'What We Do' }));
+    expect(screen.getByText(/Money, Books & Grants/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/Financial Management & Access to Finance/i)
+      screen.getByText(
+        /You walk away with a ready-to-submit business plan, a 12-month cashbook, and completed registration papers for grants and bank loans\./i
+      )
     ).toBeInTheDocument();
-    expect(screen.getByText(/On-Site Vanua Levu Audit/i)).toBeInTheDocument();
+    expect(screen.getByText(/We visit you on site/i)).toBeInTheDocument();
 
-    // Navigate to Track Record & Platforms
-    await user.click(within(primaryNav).getByRole('link', { name: 'Track Record' }));
-    expect(screen.getByText(/NaVualiku & MTCA MSME Grants/i)).toBeInTheDocument();
+    // Navigate to Our Work
+    await user.click(within(primaryNav).getByRole('link', { name: 'Our Work' }));
+    expect(screen.getByText(/NaVualiku & MTCA Grants/i)).toBeInTheDocument();
     const volauBar = screen.getByTestId('volau-telemetry-bar');
-    expect(within(volauBar).getByText(/Powered by Volau Data Engine/i)).toBeInTheDocument();
+    expect(within(volauBar).getByText(/Open Volau App/i)).toBeInTheDocument();
 
-    // Navigate to Team & Contact
-    await user.click(within(primaryNav).getByRole('link', { name: 'Team & Contact' }));
+    // Navigate to Team & Talk
+    await user.click(within(primaryNav).getByRole('link', { name: 'Team & Talk' }));
     const teamNames = [
       'Adriu Bulisolevu',
       'Miliseini Matai',
@@ -119,10 +122,10 @@ describe('Meridian Solutions Multipage Website Integration', () => {
     for (const name of teamNames) {
       expect(screen.getByText(name)).toBeInTheDocument();
     }
-    expect(screen.getByRole('button', { name: /Send Dispatch/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Send Message/i })).toBeInTheDocument();
   });
 
-  it('switches key headings and nav labels between English and iTaukei via EN/FJ toggle', async () => {
+  it('switches key headings, nav labels, and contact form labels between English and iTaukei via EN/FJ toggle', async () => {
     const user = userEvent.setup();
     renderAtRoute('/');
 
@@ -131,40 +134,37 @@ describe('Meridian Solutions Multipage Website Integration', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /Mai na Koro ki na Bisinisi Vakadonui\. Tara e Vanua Levu\./i,
+        name: /Bisinisi vakoro vinaka, tara me tudei\./i,
       })
     ).toBeInTheDocument();
     const primaryNav = screen.getByRole('navigation', { name: /Primary Navigation/i });
     expect(within(primaryNav).getByRole('link', { name: 'Vale' })).toBeInTheDocument();
-    expect(within(primaryNav).getByRole('link', { name: 'Noda Vuku' })).toBeInTheDocument();
+    expect(within(primaryNav).getByRole('link', { name: 'Na Veiqaravi' })).toBeInTheDocument();
     expect(within(primaryNav).getByRole('link', { name: 'Timi & Veitaratara' })).toBeInTheDocument();
-    expect(screen.queryByText(/Tevoro/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Timu/i)).not.toBeInTheDocument();
+
+    // Contact form labels also switch cleanly to iTaukei
+    await user.click(within(primaryNav).getByRole('link', { name: 'Timi & Veitaratara' }));
+    expect(screen.getByRole('button', { name: /Vakauta na iTukutuku/i })).toBeInTheDocument();
 
     const enButtons = screen.getAllByRole('button', { name: 'EN' });
     await user.click(enButtons[0]);
-
-    expect(
-      screen.getByRole('heading', {
-        name: /Grassroots to Commercial Readiness\. Built in Vanua Levu\./i,
-      })
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Send Message/i })).toBeInTheDocument();
   });
 
-  it('routes to Team & Contact with MSME tab pre-selected when clicking Get Grant & Business Ready', async () => {
+  it('routes to Team & Talk with Small Business tab pre-selected when clicking Get Your Business Ready', async () => {
     const user = userEvent.setup();
     Element.prototype.scrollIntoView = vi.fn();
     renderAtRoute('/');
 
-    await user.click(screen.getByRole('button', { name: /Get Grant & Business Ready/i }));
+    await user.click(screen.getByRole('button', { name: /Get Your Business Ready/i }));
 
-    const msmeTab = screen.getByRole('tab', { name: /MSME \/ Cooperative/i });
+    const msmeTab = screen.getByRole('tab', { name: /Small Business \/ Co-op/i });
     expect(msmeTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByText('ROC/FRCS Registration')).toBeInTheDocument();
-    expect(screen.getByText('Business Plan/Grant')).toBeInTheDocument();
+    expect(screen.getByText('Register my business (ROC / FRCS)')).toBeInTheDocument();
+    expect(screen.getByText('Business plan or grant')).toBeInTheDocument();
   });
 
-  it('validates and submits the Smart Triage Contact Form across tabs on /contact', async () => {
+  it('validates and submits the Contact Form across tabs on /contact', async () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(JSON.stringify({ success: 'true', message: 'Email sent' }), {
@@ -177,21 +177,21 @@ describe('Meridian Solutions Multipage Website Integration', () => {
       renderAtRoute('/contact');
 
       // Submitting empty shows validation alert
-      await user.click(screen.getByRole('button', { name: /Send Dispatch/i }));
-      expect(screen.getByRole('alert')).toHaveTextContent(/Please enter your name/i);
+      await user.click(screen.getByRole('button', { name: /Send Message/i }));
+      expect(screen.getByRole('alert')).toHaveTextContent(/Please add your name/i);
       expect(fetchSpy).not.toHaveBeenCalled();
 
-      // Switch to Digital / Web Build tab and fill required fields
-      await user.click(screen.getByRole('tab', { name: /Digital \/ Web Build/i }));
+      // Switch to Websites & Digital Tools tab and fill required fields
+      await user.click(screen.getByRole('tab', { name: /Websites & Digital Tools/i }));
       await user.type(screen.getByLabelText(/Your Name/i), 'Mereoni Ratu');
-      await user.type(screen.getByLabelText(/Phone \/ WhatsApp or Email/i), '+679 7001234');
-      await user.type(screen.getByLabelText(/Organization \/ Operator Name/i), 'Cakaudrove Lodge');
+      await user.type(screen.getByLabelText(/Phone, WhatsApp, or Email/i), '+679 7001234');
+      await user.type(screen.getByLabelText(/Business or Organization Name/i), 'Cakaudrove Lodge');
 
-      await user.click(screen.getByRole('button', { name: /Send Dispatch/i }));
+      await user.click(screen.getByRole('button', { name: /Send Message/i }));
 
       const statusBanner = await screen.findByRole('status');
       expect(statusBanner).toHaveTextContent(
-        /Your request has been sent and a project lead will be in touch with you ASAP/i
+        /We’ve got your message and someone from our team will be in touch soon\./i
       );
       expect(statusBanner).toHaveTextContent(/Mereoni Ratu/i);
 

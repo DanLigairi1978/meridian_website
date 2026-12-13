@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfileModal }) => {
               height={48}
             />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">
-              Meridian Solutions Pte Limited — Grassroots to commercial readiness across
+              Meridian Solutions Pte Limited — Good local businesses, built to last across
               Cakaudrove, Macuata, and Bua Provinces, Vanua Levu, Fiji.
             </p>
           </div>
@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfileModal }) => {
           {/* Quick Links */}
           <div className="md:col-span-3">
             <h3 className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-meridian-sage-tint">
-              Navigation
+              Pages
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               <li>
@@ -39,12 +39,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfileModal }) => {
               </li>
               <li>
                 <Link to="/capabilities" className="transition-colors hover:text-white">
-                  6-Pillar Capabilities
+                  What We Do
                 </Link>
               </li>
               <li>
                 <Link to="/track-record" className="transition-colors hover:text-white">
-                  Advisory Track Record
+                  Our Work
                 </Link>
               </li>
               <li>
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfileModal }) => {
               </li>
               <li>
                 <Link to="/contact#team" className="transition-colors hover:text-white">
-                  Ground Team &amp; Contact
+                  Team &amp; Talk
                 </Link>
               </li>
               <li>
@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfileModal }) => {
           {/* Direct Office Info */}
           <div className="md:col-span-4">
             <h3 className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-meridian-sage-tint">
-              Vanua Levu Headquarters
+              Our Vanua Levu Office
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-white/80">
               {CONTACT_DETAILS.headquarters}
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProfileModal }) => {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-white/65 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Meridian Solutions Pte Limited. All rights reserved.</p>
-          <p>Nabalebale Village, Wailevu East, Cakaudrove, Fiji · Built for Low-Bandwidth Access</p>
+          <p>Nabalebale Village, Wailevu East, Cakaudrove, Fiji · Built for rural mobile connections</p>
         </div>
       </div>
     </footer>

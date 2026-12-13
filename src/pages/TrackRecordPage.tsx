@@ -8,22 +8,14 @@ interface TrackRecordPageProps {
 }
 
 export const TrackRecordPage: React.FC<TrackRecordPageProps> = ({ language }) => {
-  const copy = BILINGUAL_COPY[language].sections;
+  const banner = BILINGUAL_COPY[language].banners;
 
   return (
     <>
       <PageBanner
-        eyebrow={copy.trackEyebrow}
-        title={
-          language === 'fj'
-            ? 'Cakacaka sa Rawati kei na Parokaramu Vakatekinolaji'
-            : 'Track Record & Proprietary Digital Platforms'
-        }
-        subtitle={
-          language === 'fj'
-            ? 'iVakadinadina ni veiqaravi e Cakaudrove, Macuata, kei Bua vata kei Vualiku XP kei na Volau.'
-            : 'Certified grant outcomes, multi-province community advisory, and self-managed digital infrastructure including Vualiku XP and the live Volau seasonal & lunar engine.'
-        }
+        eyebrow={banner.trackEyebrow}
+        title={banner.trackTitle}
+        subtitle={banner.trackSubtitle}
       />
 
       <TrackRecord language={language} />

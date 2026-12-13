@@ -10,10 +10,10 @@ import { TrackRecordPage } from './pages/TrackRecordPage';
 import { TeamContactPage } from './pages/TeamContactPage';
 
 const PAGE_TITLES: Record<string, string> = {
-  '/': 'Meridian Solutions Pte Limited | Grassroots to Commercial Readiness',
-  '/capabilities': 'Capabilities | Meridian Solutions Pte Limited',
-  '/track-record': 'Track Record & Platforms | Meridian Solutions Pte Limited',
-  '/contact': 'Team & Contact | Meridian Solutions Pte Limited',
+  '/': 'Meridian Solutions Pte Limited | Good Local Businesses, Built to Last',
+  '/capabilities': 'What We Do | Meridian Solutions Pte Limited',
+  '/track-record': 'Our Work & Local Tools | Meridian Solutions Pte Limited',
+  '/contact': 'Team & Talk | Meridian Solutions Pte Limited',
 };
 
 export const App: React.FC = () => {
